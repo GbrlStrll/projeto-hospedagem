@@ -19,6 +19,7 @@ public class Hospedagem implements Serializable {
     private Cliente cliente;
     private Acomodacao acomodacao;
     private List<Consumo> consumos;
+    private Fatura fatura;
 
     public Hospedagem(LocalDateTime dataHoraEntradaPrevista, LocalDateTime dataHoraSaidaPrevista, Cliente cliente, Acomodacao acomodacao) {
         this.dataHoraEntradaPrevista = dataHoraEntradaPrevista;
@@ -98,6 +99,14 @@ public class Hospedagem implements Serializable {
 
     public void setConsumos(List<Consumo> consumos) {
         this.consumos = consumos;
+    }
+
+    public Fatura getFatura() {
+        return fatura;
+    }
+
+    public void setFatura(Fatura fatura) {
+        this.fatura = fatura;
     }
 
     public String toString() {
