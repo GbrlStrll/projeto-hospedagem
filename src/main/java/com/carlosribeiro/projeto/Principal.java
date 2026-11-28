@@ -18,6 +18,8 @@ public class Principal {
 
     private static PrincipalProduto principalProduto = FabricaDeObjetos.getInstance(PrincipalProduto.class);
 
+    private static PrincipalConsumo principalConsumo = FabricaDeObjetos.getInstance(PrincipalConsumo.class);
+
     public static void main(String[] args) {
 
         recuperarDados();
@@ -30,9 +32,10 @@ public class Principal {
             System.out.println("2. Tratar Acomodações");
             System.out.println("3. Tratar Hospedagens");
             System.out.println("4. Tratar Produtos");
-            System.out.println("5. Sair");
+            System.out.println("5. Tratar Consumos");
+            System.out.println("6. Sair");
 
-            int opcao = Console.readInt('\n' + "Digite um número entre 1 e 5:");
+            int opcao = Console.readInt('\n' + "Digite um número entre 1 e 6:");
 
             System.out.println();
 
@@ -50,6 +53,9 @@ public class Principal {
                     principalProduto.principal();
                 }
                 case 5 -> {
+                    principalConsumo.principal();
+                }
+                case 6 -> {
                     salvarDados();
                     continua = false;
                 }
@@ -64,6 +70,7 @@ public class Principal {
         AcomodacaoDao acomodacaoDao = FabricaDeObjetos.getInstance(AcomodacaoDao.class);
         HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
         ProdutoDao produtoDao = FabricaDeObjetos.getInstance(ProdutoDao.class);
+        ConsumoDao consumoDao = FabricaDeObjetos.getInstance(ConsumoDao.class);
 
         try {
 
@@ -89,6 +96,11 @@ public class Principal {
             int contadorProduto = ois.readInt();
             produtoDao.setMap(mapDeProdutos);
             produtoDao.setContador(contadorProduto);
+
+            Map<Integer, Consumo> mapDeConsumos = (Map<Integer, Consumo>) ois.readObject();
+            int contadorConsumo = ois.readInt();
+            consumoDao.setMap(mapDeConsumos);
+            consumoDao.setContador(contadorConsumo);
             ois.close();
         } catch (FileNotFoundException e) {
             System.out.println("Arquivo dados.dat não encontrado. Será criado.");
@@ -114,6 +126,10 @@ public class Principal {
         Map<Integer, Produto> mapDeProdutos = produtoDao.getMap();
         int contadorProduto = produtoDao.getContador();
 
+        ConsumoDao consumoDao = FabricaDeObjetos.getInstance(ConsumoDao.class);
+        Map<Integer, Consumo> mapDeConsumos = consumoDao.getMap();
+        int contadorConsumo = consumoDao.getContador();
+
         try {
             FileOutputStream fos = new FileOutputStream("dados.dat");
             ObjectOutputStream oos = new ObjectOutputStream(fos);
@@ -125,6 +141,8 @@ public class Principal {
             oos.writeInt(contadorHospedagem);
             oos.writeObject(mapDeProdutos);
             oos.writeInt(contadorProduto);
+            oos.writeObject(mapDeConsumos);
+            oos.writeInt(contadorConsumo);
             oos.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
