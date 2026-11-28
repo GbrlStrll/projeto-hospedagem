@@ -4,6 +4,7 @@ import com.carlosribeiro.projeto.annotation.Autowired;
 import com.carlosribeiro.projeto.dao.HospedagemDao;
 import com.carlosribeiro.projeto.exception.AcomodacaoIndisponivelException;
 import com.carlosribeiro.projeto.exception.EntidadeNaoEncontradaException;
+import com.carlosribeiro.projeto.exception.HospedagemComConsumosException;
 import com.carlosribeiro.projeto.exception.PeriodoDeHospedagemInvalidoException;
 import com.carlosribeiro.projeto.model.Acomodacao;
 import com.carlosribeiro.projeto.model.Cliente;
@@ -40,8 +41,12 @@ public class HospedagemService {
 
      public Hospedagem remover(int id) {
         Hospedagem hospedagem = recuperar(id);
-        hospedagem.getCliente().getHospedagens().remove(hospedagem);
-        hospedagem.getAcomodacao().getHospedagens().remove(hospedagem);
+        if(hospedagem.getConsumos().isEmpty()){
+            hospedagem.getCliente().getHospedagens().remove(hospedagem);
+            hospedagem.getAcomodacao().getHospedagens().remove(hospedagem);
+        } else {
+            throw new HospedagemComConsumosException("Esta hospedagem possui consumos, logo não pode ser removida.");
+        }
         hospedagemDao.remover(hospedagem.getId());
         return hospedagem;
      }

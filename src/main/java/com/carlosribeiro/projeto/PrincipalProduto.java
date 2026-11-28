@@ -2,6 +2,7 @@ package com.carlosribeiro.projeto;
 
 import com.carlosribeiro.projeto.annotation.Autowired;
 import com.carlosribeiro.projeto.exception.EntidadeNaoEncontradaException;
+import com.carlosribeiro.projeto.exception.ProdutoComConsumosException;
 import com.carlosribeiro.projeto.model.Produto;
 import com.carlosribeiro.projeto.service.ProdutoService;
 import com.carlosribeiro.projeto.util.Util;
@@ -82,7 +83,7 @@ public class PrincipalProduto
                     try {
                         produtoService.remover(numero);
                         System.out.println("Produto removido com sucesso");
-                    } catch (EntidadeNaoEncontradaException e){
+                    } catch (EntidadeNaoEncontradaException | ProdutoComConsumosException e){
                         System.out.println(e.getMessage());
                     }
                 }

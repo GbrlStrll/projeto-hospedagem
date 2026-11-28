@@ -3,6 +3,7 @@ package com.carlosribeiro.projeto.service;
 import com.carlosribeiro.projeto.annotation.Autowired;
 import com.carlosribeiro.projeto.dao.ProdutoDao;
 import com.carlosribeiro.projeto.exception.EntidadeNaoEncontradaException;
+import com.carlosribeiro.projeto.exception.ProdutoComConsumosException;
 import com.carlosribeiro.projeto.model.Produto;
 
 import java.util.List;
@@ -17,7 +18,12 @@ public class ProdutoService {
     }
 
     public Produto remover(Integer numero) {
-        return produtoDao.remover(numero).orElseThrow(() -> new EntidadeNaoEncontradaException("Produto com número = " + numero + " não encontrado."));
+        Produto produto = recuperar(numero);
+        if(produto.getConsumos().isEmpty()){
+            return produtoDao.remover(numero).orElseThrow(() -> new EntidadeNaoEncontradaException("Produto com número = " + numero + " não encontrado."));
+        } else{
+            throw new ProdutoComConsumosException("Este produto possui consumos, logo não pode ser removido.");
+        }
     }
 
     public Produto recuperar(Integer numero) {
