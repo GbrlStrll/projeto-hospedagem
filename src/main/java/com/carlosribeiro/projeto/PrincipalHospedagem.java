@@ -4,6 +4,7 @@ import com.carlosribeiro.projeto.annotation.Autowired;
 import com.carlosribeiro.projeto.exception.AcomodacaoIndisponivelException;
 import com.carlosribeiro.projeto.exception.EntidadeNaoEncontradaException;
 import com.carlosribeiro.projeto.exception.HospedagemComConsumosException;
+import com.carlosribeiro.projeto.exception.HospedagemComFaturaException;
 import com.carlosribeiro.projeto.exception.PeriodoDeHospedagemInvalidoException;
 import com.carlosribeiro.projeto.model.Acomodacao;
 import com.carlosribeiro.projeto.model.Cliente;
@@ -134,7 +135,7 @@ public class PrincipalHospedagem {
                     try {
                         hospedagemService.remover(id);
                         System.out.println("Hospedagem removida com sucesso");
-                    } catch (EntidadeNaoEncontradaException | HospedagemComConsumosException e){
+                    } catch (EntidadeNaoEncontradaException | HospedagemComConsumosException | HospedagemComFaturaException e){
                         System.out.println(e.getMessage());
                     }
                 }

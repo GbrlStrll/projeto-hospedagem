@@ -2,6 +2,7 @@ package com.carlosribeiro.projeto;
 
 import com.carlosribeiro.projeto.annotation.Autowired;
 import com.carlosribeiro.projeto.exception.EntidadeNaoEncontradaException;
+import com.carlosribeiro.projeto.exception.HospedagemComFaturaException;
 import com.carlosribeiro.projeto.exception.QuantidadeDeConsumoInvalidaException;
 import com.carlosribeiro.projeto.model.Consumo;
 import com.carlosribeiro.projeto.model.Hospedagem;
@@ -55,7 +56,7 @@ public class PrincipalConsumo {
                         System.out.println("Consumo com id = " + umConsumo.getId() +
                             " cadastrado com sucesso!");
                     }
-                    catch(EntidadeNaoEncontradaException | QuantidadeDeConsumoInvalidaException e) {
+                    catch(EntidadeNaoEncontradaException | QuantidadeDeConsumoInvalidaException | HospedagemComFaturaException e) {
                         System.out.println(e.getMessage());
                     }
                 }
@@ -67,7 +68,7 @@ public class PrincipalConsumo {
                     try {
                         consumoService.remover(id);
                         System.out.println("Consumo removido com sucesso");
-                    } catch (EntidadeNaoEncontradaException e){
+                    } catch (EntidadeNaoEncontradaException | HospedagemComFaturaException e){
                         System.out.println(e.getMessage());
                     }
                 }
