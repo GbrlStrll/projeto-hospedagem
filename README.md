@@ -4,7 +4,7 @@ Trabalho da disciplina de Programação Orientada a Objetos que implementa, em J
 
 ## Integrantes
 
-- Ana Clara Pimentel
-- Beatriz de Moura
+- Anna Clara Pimentel
+- Beatriz Barboza
 - Gabriel Estrella
 - Kaua Neves
