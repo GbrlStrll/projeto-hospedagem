@@ -102,4 +102,60 @@ public class HospedagemService {
         return umaHospedagem.getDataHoraSaidaPrevista();
     }
 
+    public Hospedagem alterarPeriodoPrevisto(int id, LocalDateTime dataHoraEntradaPrevista, LocalDateTime dataHoraSaidaPrevista) {
+        Hospedagem hospedagem = recuperar(id);
+        if (hospedagem.getFatura() != null) {
+            throw new HospedagemComFaturaException("Esta hospedagem possui fatura, logo não pode ser alterada.");
+        }
+        validarPeriodo(dataHoraEntradaPrevista, dataHoraSaidaPrevista);
+        verificarDisponibilidade(hospedagem, dataHoraEntradaPrevista, dataHoraSaidaPrevista);
+        hospedagem.setDataHoraEntradaPrevista(dataHoraEntradaPrevista);
+        hospedagem.setDataHoraSaidaPrevista(dataHoraSaidaPrevista);
+        return hospedagem;
+    }
+
+    public Hospedagem alterarDataHoraEntradaReal(int id, LocalDateTime dataHoraEntradaReal) {
+        Hospedagem hospedagem = recuperar(id);
+        if (hospedagem.getFatura() != null) {
+            throw new HospedagemComFaturaException("Esta hospedagem possui fatura, logo não pode ser alterada.");
+        }
+        if (hospedagem.getDataHoraSaidaReal() != null && !hospedagem.getDataHoraSaidaReal().isAfter(dataHoraEntradaReal)) {
+            throw new PeriodoDeHospedagemInvalidoException(
+                "A data e hora de entrada real deve ser anterior a " +
+                    Util.formatarDataHora(hospedagem.getDataHoraSaidaReal()));
+        }
+        hospedagem.setDataHoraEntradaReal(dataHoraEntradaReal);
+        return hospedagem;
+    }
+
+    public Hospedagem alterarDataHoraSaidaReal(int id, LocalDateTime dataHoraSaidaReal) {
+        Hospedagem hospedagem = recuperar(id);
+        if (hospedagem.getFatura() != null) {
+            throw new HospedagemComFaturaException("Esta hospedagem possui fatura, logo não pode ser alterada.");
+        }
+        LocalDateTime dataHoraEntrada = hospedagem.getDataHoraEntradaPrevista();
+        if (hospedagem.getDataHoraEntradaReal() != null) {
+            dataHoraEntrada = hospedagem.getDataHoraEntradaReal();
+        }
+        if (!dataHoraSaidaReal.isAfter(dataHoraEntrada)) {
+            throw new PeriodoDeHospedagemInvalidoException(
+                "A data e hora de saída real deve ser posterior a " +
+                    Util.formatarDataHora(dataHoraEntrada));
+        }
+        verificarDisponibilidade(hospedagem, hospedagem.getDataHoraEntradaPrevista(), dataHoraSaidaReal);
+        hospedagem.setDataHoraSaidaReal(dataHoraSaidaReal);
+        return hospedagem;
+    }
+
+    private void verificarDisponibilidade(Hospedagem hospedagem, LocalDateTime dataHoraEntrada, LocalDateTime dataHoraSaida) {
+        for (Hospedagem umaHospedagem : hospedagem.getAcomodacao().getHospedagens()) {
+            if (umaHospedagem != hospedagem && periodosSeSobrepoem(umaHospedagem, dataHoraEntrada, dataHoraSaida)) {
+                throw new AcomodacaoIndisponivelException(
+                    "A acomodação já está reservada de " +
+                        Util.formatarDataHora(umaHospedagem.getDataHoraEntradaPrevista()) + " a " +
+                        Util.formatarDataHora(recuperarDataHoraSaida(umaHospedagem)));
+            }
+        }
+    }
+
 }

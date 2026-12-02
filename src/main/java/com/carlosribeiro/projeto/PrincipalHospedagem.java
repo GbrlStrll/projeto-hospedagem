@@ -101,27 +101,28 @@ public class PrincipalHospedagem {
                         switch (opcaoAlteracao) {
                             case 1 -> {
                                 String novaDataHoraEntradaPrevista = Console.readLine("Digite a nova data e hora de entrada prevista (DD/MM/AAAA HH:MM): ");
-                                umaHospedagem.setDataHoraEntradaPrevista(Util.converterParaDataHora(novaDataHoraEntradaPrevista));
+                                hospedagemService.alterarPeriodoPrevisto(id, Util.converterParaDataHora(novaDataHoraEntradaPrevista), umaHospedagem.getDataHoraSaidaPrevista());
                                 System.out.println('\n' + "Alteração de data e hora de entrada prevista efetuada com sucesso!");
                             }
                             case 2 -> {
                                 String novaDataHoraEntradaReal = Console.readLine("Digite a nova data e hora de entrada real (DD/MM/AAAA HH:MM): ");
-                                umaHospedagem.setDataHoraEntradaReal(Util.converterParaDataHora(novaDataHoraEntradaReal));
+                                hospedagemService.alterarDataHoraEntradaReal(id, Util.converterParaDataHora(novaDataHoraEntradaReal));
                                 System.out.println('\n' + "Alteração de data e hora de entrada real efetuada com sucesso!");
                             }
                             case 3 -> {
                                 String novaDataHoraSaidaPrevista = Console.readLine("Digite a nova data e hora de saída prevista (DD/MM/AAAA HH:MM): ");
-                                umaHospedagem.setDataHoraSaidaPrevista(Util.converterParaDataHora(novaDataHoraSaidaPrevista));
+                                hospedagemService.alterarPeriodoPrevisto(id, umaHospedagem.getDataHoraEntradaPrevista(), Util.converterParaDataHora(novaDataHoraSaidaPrevista));
                                 System.out.println('\n' + "Alteração de data e hora de saída prevista efetuada com sucesso!");
                             }
                             case 4 -> {
                                 String novaDataHoraSaidaReal = Console.readLine("Digite a nova data e hora de saída real (DD/MM/AAAA HH:MM): ");
-                                umaHospedagem.setDataHoraSaidaReal(Util.converterParaDataHora(novaDataHoraSaidaReal));
+                                hospedagemService.alterarDataHoraSaidaReal(id, Util.converterParaDataHora(novaDataHoraSaidaReal));
                                 System.out.println('\n' + "Alteração de data e hora de saída real efetuada com sucesso!");
                             }
                             default -> System.out.println('\n' + "Opção inválida!");
                         }
-                    } catch (EntidadeNaoEncontradaException e){
+                    } catch (EntidadeNaoEncontradaException | PeriodoDeHospedagemInvalidoException |
+                             AcomodacaoIndisponivelException | HospedagemComFaturaException e){
                         System.out.println(e.getMessage());
                     } catch (DateTimeParseException e){
                         System.out.println("Data e hora inválida.");
